@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "One Short Only",
+  "version": "1.0",
+  "description": "Watch one YouTube Short per tab. Any attempt to scroll further is silently redirected back.",
+  "permissions": ["webNavigation", "tabs", "storage"],
+  "host_permissions": ["*://www.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  }
+}
